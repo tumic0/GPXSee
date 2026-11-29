@@ -56,6 +56,8 @@ public:
 	qreal duration() const {return _graph.last().last().t();}
 	SegmentTime date(qreal x);
 
+	const QString &source() const {return _graph.source();}
+
 	void redraw();
 
 signals:

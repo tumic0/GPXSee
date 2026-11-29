@@ -1,3 +1,4 @@
+#include <QCoreApplication>
 #include "map/map.h"
 #include "track.h"
 
@@ -275,6 +276,8 @@ Graph Track::gpsElevation() const
 	if (_data.style().color().isValid())
 		ret.setColor(_data.style().color());
 
+	ret.setSource(QCoreApplication::translate("Graph", "GPS"));
+
 	return ret;
 }
 
@@ -302,6 +305,8 @@ Graph Track::demElevation(Map *map) const
 
 	if (_data.style().color().isValid())
 		ret.setColor(_data.style().color());
+
+	ret.setSource(QCoreApplication::translate("Graph", "DEM"));
 
 	return ret;
 }
@@ -358,6 +363,8 @@ Graph Track::computedSpeed() const
 	if (_data.style().color().isValid())
 		ret.setColor(_data.style().color());
 
+	ret.setSource(QCoreApplication::translate("Graph", "Calculation"));
+
 	return ret;
 }
 
@@ -397,6 +404,8 @@ Graph Track::reportedSpeed() const
 
 	if (_data.style().color().isValid())
 		ret.setColor(_data.style().color());
+
+	ret.setSource(QCoreApplication::translate("Graph", "Record"));
 
 	return ret;
 }

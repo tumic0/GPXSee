@@ -72,9 +72,12 @@ public:
 
 	const QColor &color() const {return _color;}
 	void setColor(const QColor &color) {_color = color;}
+	const QString &source() const {return _source;}
+	void setSource(const QString &desc) {_source = desc;}
 
 private:
 	QColor _color;
+	QString _source;
 };
 
 class GraphPair

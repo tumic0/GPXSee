@@ -30,6 +30,7 @@ ToolTip SpeedGraphItem::info(bool extended) const
 	  tr("min/mi") : tr("min/nmi");
 	QLocale l(QLocale::system());
 
+	tt.insert(tr("Source"), source());
 	tt.insert(tr("Maximum"), l.toString(max() * scale, 'f', 1)
 	  + UNIT_SPACE + su);
 	tt.insert(tr("Average"), l.toString((_timeType == Total)

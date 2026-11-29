@@ -35,6 +35,7 @@ ToolTip ElevationGraphItem::info(bool extended) const
 	QString su = (_units == Metric) ? tr("m") : tr("ft");
 	QLocale l(QLocale::system());
 
+	tt.insert(tr("Source"), source());
 	tt.insert(tr("Ascent"), l.toString(ascent() * scale, 'f', 0)
 	  + UNIT_SPACE + su);
 	tt.insert(tr("Descent"), l.toString(descent() * scale, 'f', 0)
