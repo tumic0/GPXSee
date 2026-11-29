@@ -337,7 +337,7 @@
     <message>
         <location filename="../src/GUI/elevationgraphitem.cpp" line="38"/>
         <source>Source</source>
-        <translation type="unfinished">Zdroj dat</translation>
+        <translation>Zdroj dat</translation>
     </message>
     <message>
         <location filename="../src/GUI/elevationgraphitem.cpp" line="39"/>
@@ -1255,22 +1255,22 @@
     <message>
         <location filename="../src/data/track.cpp" line="279"/>
         <source>GPS</source>
-        <translation type="unfinished"></translation>
+        <translation>GPS</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="309"/>
         <source>DEM</source>
-        <translation type="unfinished">DEM</translation>
+        <translation>DEM</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="366"/>
         <source>Calculation</source>
-        <translation type="unfinished"></translation>
+        <translation>Výpočet</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="408"/>
         <source>Record</source>
-        <translation type="unfinished"></translation>
+        <translation>Záznam</translation>
     </message>
 </context>
 <context>
@@ -2589,7 +2589,7 @@
     <message>
         <location filename="../src/GUI/speedgraphitem.cpp" line="33"/>
         <source>Source</source>
-        <translation type="unfinished">Zdroj dat</translation>
+        <translation>Zdroj dat</translation>
     </message>
     <message>
         <location filename="../src/GUI/speedgraphitem.cpp" line="34"/>
