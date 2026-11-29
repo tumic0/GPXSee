@@ -4,12 +4,12 @@
 <context>
     <name>AuthenticationWidget</name>
     <message>
-        <location filename="../src/GUI/authenticationwidget.cpp" line="17"/>
+        <location filename="../src/GUI/authenticationwidget.cpp" line="19"/>
         <source>Username:</source>
         <translation>Uživatelské jméno:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/authenticationwidget.cpp" line="18"/>
+        <location filename="../src/GUI/authenticationwidget.cpp" line="20"/>
         <source>Password:</source>
         <translation>Heslo:</translation>
     </message>
@@ -106,142 +106,142 @@
 <context>
     <name>Data</name>
     <message>
-        <location filename="../src/data/data.cpp" line="272"/>
+        <location filename="../src/data/data.cpp" line="270"/>
         <source>Supported files</source>
         <translation>Podporované soubory</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="274"/>
+        <location filename="../src/data/data.cpp" line="272"/>
         <source>CSV files</source>
         <translation>Soubory CSV</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="275"/>
+        <location filename="../src/data/data.cpp" line="273"/>
         <source>CUP files</source>
         <translation>Soubory CUP</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="276"/>
+        <location filename="../src/data/data.cpp" line="274"/>
         <source>FIT files</source>
         <translation>Soubory FIT</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="277"/>
+        <location filename="../src/data/data.cpp" line="275"/>
         <source>GeoJSON files</source>
         <translation>Soubory GeoJSON</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="279"/>
+        <location filename="../src/data/data.cpp" line="277"/>
         <source>GPI files</source>
         <translation>Soubory GPI</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="280"/>
+        <location filename="../src/data/data.cpp" line="278"/>
         <source>GPX files</source>
         <translation>Soubory GPX</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="281"/>
+        <location filename="../src/data/data.cpp" line="279"/>
         <source>IGC files</source>
         <translation>Soubory IGC</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="282"/>
+        <location filename="../src/data/data.cpp" line="280"/>
         <source>ITN files</source>
         <translation>Soubory ITN</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="283"/>
+        <location filename="../src/data/data.cpp" line="281"/>
         <source>JPEG images</source>
         <translation>Obrázky JPEG</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="284"/>
+        <location filename="../src/data/data.cpp" line="282"/>
         <source>KML files</source>
         <translation>Soubory KML</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="285"/>
+        <location filename="../src/data/data.cpp" line="283"/>
         <source>LOC files</source>
         <translation>Soubory LOC</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="286"/>
+        <location filename="../src/data/data.cpp" line="284"/>
         <source>MP4 videos</source>
         <translation>Videa MP4</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="287"/>
+        <location filename="../src/data/data.cpp" line="285"/>
         <source>NMEA files</source>
         <translation>Soubory NMEA</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="289"/>
+        <location filename="../src/data/data.cpp" line="287"/>
         <source>OV2 files</source>
         <translation>Soubory OV2</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="290"/>
+        <location filename="../src/data/data.cpp" line="288"/>
         <source>OziExplorer files</source>
         <translation>Soubory OziExploreru</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="294"/>
+        <location filename="../src/data/data.cpp" line="292"/>
         <source>SML files</source>
         <translation>Soubory SML</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="295"/>
+        <location filename="../src/data/data.cpp" line="293"/>
         <source>DJI SRT files</source>
         <translation>Soubory DJI SRT</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="296"/>
+        <location filename="../src/data/data.cpp" line="294"/>
         <source>TCX files</source>
         <translation>Soubory TCX</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="293"/>
+        <location filename="../src/data/data.cpp" line="291"/>
         <source>SLF files</source>
         <translation>Soubory SLF</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="292"/>
+        <location filename="../src/data/data.cpp" line="290"/>
         <source>GPMF files</source>
         <translation>Soubory GPMF</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="288"/>
+        <location filename="../src/data/data.cpp" line="286"/>
         <source>ONmove files</source>
         <translation>Soubory ONmove</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="297"/>
+        <location filename="../src/data/data.cpp" line="295"/>
         <source>70mai GPS log files</source>
         <translation>GPS logy z kamer 70mai</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="298"/>
+        <location filename="../src/data/data.cpp" line="296"/>
         <source>VKX files</source>
         <translation>Soubory VKX</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="299"/>
+        <location filename="../src/data/data.cpp" line="297"/>
         <source>VTK files</source>
         <translation>Soubory VTK</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="300"/>
+        <location filename="../src/data/data.cpp" line="298"/>
         <source>TwoNav files</source>
         <translation>Soubory TwoNavu</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="302"/>
+        <location filename="../src/data/data.cpp" line="300"/>
         <source>GPSDump files</source>
         <translation>Soubory GPSDumpu</translation>
     </message>
     <message>
-        <location filename="../src/data/data.cpp" line="303"/>
+        <location filename="../src/data/data.cpp" line="301"/>
         <source>All files</source>
         <translation>Všechny soubory</translation>
     </message>
@@ -336,21 +336,26 @@
     </message>
     <message>
         <location filename="../src/GUI/elevationgraphitem.cpp" line="38"/>
+        <source>Source</source>
+        <translation type="unfinished">Zdroj dat</translation>
+    </message>
+    <message>
+        <location filename="../src/GUI/elevationgraphitem.cpp" line="39"/>
         <source>Ascent</source>
         <translation>Stoupání</translation>
     </message>
     <message>
-        <location filename="../src/GUI/elevationgraphitem.cpp" line="40"/>
+        <location filename="../src/GUI/elevationgraphitem.cpp" line="41"/>
         <source>Descent</source>
         <translation>Klesání</translation>
     </message>
     <message>
-        <location filename="../src/GUI/elevationgraphitem.cpp" line="42"/>
+        <location filename="../src/GUI/elevationgraphitem.cpp" line="43"/>
         <source>Maximum</source>
         <translation>Maximum</translation>
     </message>
     <message>
-        <location filename="../src/GUI/elevationgraphitem.cpp" line="44"/>
+        <location filename="../src/GUI/elevationgraphitem.cpp" line="45"/>
         <source>Minimum</source>
         <translation>Minimum</translation>
     </message>
@@ -416,14 +421,14 @@
 <context>
     <name>GUI</name>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1151"/>
-        <location filename="../src/GUI/gui.cpp" line="1154"/>
+        <location filename="../src/GUI/gui.cpp" line="1183"/>
+        <location filename="../src/GUI/gui.cpp" line="1186"/>
         <source>Open file</source>
         <translation>Otevřít soubor</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1385"/>
-        <location filename="../src/GUI/gui.cpp" line="1388"/>
+        <location filename="../src/GUI/gui.cpp" line="1427"/>
+        <location filename="../src/GUI/gui.cpp" line="1430"/>
         <source>Open POI file</source>
         <translation>Otevřít POI soubor</translation>
     </message>
@@ -434,8 +439,8 @@
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="221"/>
-        <location filename="../src/GUI/gui.cpp" line="1064"/>
-        <location filename="../src/GUI/gui.cpp" line="1065"/>
+        <location filename="../src/GUI/gui.cpp" line="1096"/>
+        <location filename="../src/GUI/gui.cpp" line="1097"/>
         <source>Keyboard controls</source>
         <translation>Ovládací klávesy</translation>
     </message>
@@ -450,12 +455,12 @@
         <translation>Znovu načíst</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="948"/>
+        <location filename="../src/GUI/gui.cpp" line="979"/>
         <source>Show</source>
         <translation>Zobrazit</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="938"/>
+        <location filename="../src/GUI/gui.cpp" line="969"/>
         <source>File</source>
         <translation>Soubor</translation>
     </message>
@@ -491,8 +496,8 @@
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="217"/>
-        <location filename="../src/GUI/gui.cpp" line="1107"/>
-        <location filename="../src/GUI/gui.cpp" line="1125"/>
+        <location filename="../src/GUI/gui.cpp" line="1139"/>
+        <location filename="../src/GUI/gui.cpp" line="1157"/>
         <source>Paths</source>
         <translation>Cesty</translation>
     </message>
@@ -553,7 +558,7 @@
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="385"/>
-        <location filename="../src/GUI/gui.cpp" line="1083"/>
+        <location filename="../src/GUI/gui.cpp" line="1115"/>
         <source>Next map</source>
         <translation>Následující mapa</translation>
     </message>
@@ -689,13 +694,13 @@
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="601"/>
-        <location filename="../src/GUI/gui.cpp" line="1086"/>
+        <location filename="../src/GUI/gui.cpp" line="1118"/>
         <source>Next graph tab</source>
         <translation>Následující graf</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="608"/>
-        <location filename="../src/GUI/gui.cpp" line="1088"/>
+        <location filename="../src/GUI/gui.cpp" line="1120"/>
         <source>Previous graph tab</source>
         <translation>Předchozí graf</translation>
     </message>
@@ -711,8 +716,8 @@
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="630"/>
-        <location filename="../src/GUI/gui.cpp" line="1583"/>
-        <location filename="../src/GUI/gui.cpp" line="1644"/>
+        <location filename="../src/GUI/gui.cpp" line="1625"/>
+        <location filename="../src/GUI/gui.cpp" line="1686"/>
         <source>Moving time</source>
         <translation>Čistý čas</translation>
     </message>
@@ -819,154 +824,154 @@
         <translation>Formát souřadnic</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1033"/>
-        <location filename="../src/GUI/gui.cpp" line="1041"/>
+        <location filename="../src/GUI/gui.cpp" line="1065"/>
+        <location filename="../src/GUI/gui.cpp" line="1073"/>
         <source>Version %1</source>
         <translation>Verze %1</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1036"/>
-        <location filename="../src/GUI/gui.cpp" line="1045"/>
+        <location filename="../src/GUI/gui.cpp" line="1068"/>
+        <location filename="../src/GUI/gui.cpp" line="1077"/>
         <source>GPXSee is distributed under the terms of the GNU General Public License version 3. For more info about GPXSee visit the project homepage at %1.</source>
         <translation>Program GPXSee je distribuován pod podmínkami licence GNU General Public License verze 3. Pro více informací navštivte stránky programu na adrese %1.</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1074"/>
+        <location filename="../src/GUI/gui.cpp" line="1106"/>
         <source>Append file</source>
         <translation>Přidat soubor</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1075"/>
+        <location filename="../src/GUI/gui.cpp" line="1107"/>
         <source>Next/Previous</source>
         <translation>Následující/Předchozí</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1077"/>
+        <location filename="../src/GUI/gui.cpp" line="1109"/>
         <source>Toggle graph type</source>
         <translation>Přepnout typ grafu</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1079"/>
+        <location filename="../src/GUI/gui.cpp" line="1111"/>
         <source>Toggle time type</source>
         <translation>Přepnout typ času</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1081"/>
+        <location filename="../src/GUI/gui.cpp" line="1113"/>
         <source>Toggle position info</source>
         <translation>Přepnout informace o poloze</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="392"/>
-        <location filename="../src/GUI/gui.cpp" line="1085"/>
+        <location filename="../src/GUI/gui.cpp" line="1117"/>
         <source>Previous map</source>
         <translation>Předchozí mapa</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1089"/>
+        <location filename="../src/GUI/gui.cpp" line="1121"/>
         <source>Zoom in</source>
         <translation>Přiblížit</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1091"/>
+        <location filename="../src/GUI/gui.cpp" line="1123"/>
         <source>Zoom out</source>
         <translation>Oddálit</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1093"/>
+        <location filename="../src/GUI/gui.cpp" line="1125"/>
         <source>Digital zoom</source>
         <translation>Digitální zoom</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1094"/>
+        <location filename="../src/GUI/gui.cpp" line="1126"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1095"/>
+        <location filename="../src/GUI/gui.cpp" line="1127"/>
         <source>Copy coordinates</source>
         <translation>Kopírovat souřadnice</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1096"/>
+        <location filename="../src/GUI/gui.cpp" line="1128"/>
         <source>Left Click</source>
         <translation>Levý klik myši</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1116"/>
-        <location filename="../src/GUI/gui.cpp" line="1134"/>
+        <location filename="../src/GUI/gui.cpp" line="1148"/>
+        <location filename="../src/GUI/gui.cpp" line="1166"/>
         <source>DEM directory:</source>
         <translation>Adresář s DEM daty:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1118"/>
-        <location filename="../src/GUI/gui.cpp" line="1136"/>
+        <location filename="../src/GUI/gui.cpp" line="1150"/>
+        <location filename="../src/GUI/gui.cpp" line="1168"/>
         <source>Styles directory:</source>
         <translation>Adresář se styly:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1120"/>
-        <location filename="../src/GUI/gui.cpp" line="1138"/>
+        <location filename="../src/GUI/gui.cpp" line="1152"/>
+        <location filename="../src/GUI/gui.cpp" line="1170"/>
         <source>Symbols directory:</source>
         <translation>Adresář se symboly:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1184"/>
-        <location filename="../src/GUI/gui.cpp" line="1197"/>
+        <location filename="../src/GUI/gui.cpp" line="1222"/>
+        <location filename="../src/GUI/gui.cpp" line="1235"/>
         <source>Open directory</source>
         <translation>Otevřít adresář</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1261"/>
+        <location filename="../src/GUI/gui.cpp" line="1303"/>
         <source>Error loading geo URI:</source>
         <translation>geo URI nelze načíst:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1267"/>
-        <location filename="../src/GUI/gui.cpp" line="1307"/>
-        <location filename="../src/GUI/gui.cpp" line="2000"/>
-        <location filename="../src/GUI/gui.cpp" line="2105"/>
+        <location filename="../src/GUI/gui.cpp" line="1309"/>
+        <location filename="../src/GUI/gui.cpp" line="1349"/>
+        <location filename="../src/GUI/gui.cpp" line="2042"/>
+        <location filename="../src/GUI/gui.cpp" line="2147"/>
         <source>Don&apos;t show again</source>
         <translation>Již nezobrazovat</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1568"/>
-        <location filename="../src/GUI/gui.cpp" line="1626"/>
+        <location filename="../src/GUI/gui.cpp" line="1610"/>
+        <location filename="../src/GUI/gui.cpp" line="1668"/>
         <source>Areas</source>
         <translation>Plochy</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1595"/>
-        <location filename="../src/GUI/gui.cpp" line="1598"/>
-        <location filename="../src/GUI/gui.cpp" line="1599"/>
+        <location filename="../src/GUI/gui.cpp" line="1637"/>
+        <location filename="../src/GUI/gui.cpp" line="1640"/>
+        <location filename="../src/GUI/gui.cpp" line="1641"/>
         <source>Statistics</source>
         <translation>Statistika</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1939"/>
-        <location filename="../src/GUI/gui.cpp" line="1942"/>
+        <location filename="../src/GUI/gui.cpp" line="1981"/>
+        <location filename="../src/GUI/gui.cpp" line="1984"/>
         <source>Open map file</source>
         <translation>Otevřít mapový soubor</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="2187"/>
+        <location filename="../src/GUI/gui.cpp" line="2229"/>
         <source>DEM tiles download limit exceeded. If you really need data for such a huge area, download the files manually.</source>
         <translation>Překročen limit pro počet stahovaných DEM dlaždic. Pokud opravdu potřebujete data pro takto velikou oblast, stáhněte dlaždice manuálně.</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="2202"/>
+        <location filename="../src/GUI/gui.cpp" line="2244"/>
         <source>Could not download all required DEM files.</source>
         <translation>Nepodařilo se stáhnout všechny DEM soubory.</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="2262"/>
+        <location filename="../src/GUI/gui.cpp" line="2304"/>
         <source>No files loaded</source>
         <translation>Nejsou načteny žádné soubory</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1572"/>
-        <location filename="../src/GUI/gui.cpp" line="1574"/>
-        <location filename="../src/GUI/gui.cpp" line="1631"/>
-        <location filename="../src/GUI/gui.cpp" line="1633"/>
+        <location filename="../src/GUI/gui.cpp" line="1614"/>
+        <location filename="../src/GUI/gui.cpp" line="1616"/>
+        <location filename="../src/GUI/gui.cpp" line="1673"/>
+        <location filename="../src/GUI/gui.cpp" line="1675"/>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
@@ -1023,55 +1028,55 @@
         <translation>N&amp;ápověda</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1110"/>
-        <location filename="../src/GUI/gui.cpp" line="1128"/>
+        <location filename="../src/GUI/gui.cpp" line="1142"/>
+        <location filename="../src/GUI/gui.cpp" line="1160"/>
         <source>Map directory:</source>
         <translation>Adresář s mapami:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1112"/>
-        <location filename="../src/GUI/gui.cpp" line="1130"/>
+        <location filename="../src/GUI/gui.cpp" line="1144"/>
+        <location filename="../src/GUI/gui.cpp" line="1162"/>
         <source>POI directory:</source>
         <translation>Adresář s POI body:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1114"/>
-        <location filename="../src/GUI/gui.cpp" line="1132"/>
+        <location filename="../src/GUI/gui.cpp" line="1146"/>
+        <location filename="../src/GUI/gui.cpp" line="1164"/>
         <source>CRS directory:</source>
         <translation>Adresář s CRS daty:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1122"/>
-        <location filename="../src/GUI/gui.cpp" line="1140"/>
+        <location filename="../src/GUI/gui.cpp" line="1154"/>
+        <location filename="../src/GUI/gui.cpp" line="1172"/>
         <source>Tile cache directory:</source>
         <translation>Adresář mezipaměti dlaždic:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1564"/>
-        <location filename="../src/GUI/gui.cpp" line="1622"/>
+        <location filename="../src/GUI/gui.cpp" line="1606"/>
+        <location filename="../src/GUI/gui.cpp" line="1664"/>
         <source>Routes</source>
         <translation>Trasy</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1994"/>
-        <location filename="../src/GUI/gui.cpp" line="2056"/>
-        <location filename="../src/GUI/gui.cpp" line="2075"/>
-        <location filename="../src/GUI/gui.cpp" line="2099"/>
+        <location filename="../src/GUI/gui.cpp" line="2036"/>
+        <location filename="../src/GUI/gui.cpp" line="2098"/>
+        <location filename="../src/GUI/gui.cpp" line="2117"/>
+        <location filename="../src/GUI/gui.cpp" line="2141"/>
         <source>Error loading map:</source>
         <translation>Mapu nelze načíst:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="2139"/>
+        <location filename="../src/GUI/gui.cpp" line="2181"/>
         <source>Select map directory</source>
         <translation>Vybrat adresář s mapami</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="2167"/>
+        <location filename="../src/GUI/gui.cpp" line="2209"/>
         <source>Clear &quot;%1&quot; tile cache?</source>
         <translation>Vymazat mezipaměť mapy &quot;%1&quot;?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/GUI/gui.cpp" line="2190"/>
+        <location filename="../src/GUI/gui.cpp" line="2232"/>
         <source>Download %n DEM tiles?</source>
         <translation>
             <numerusform>Stáhnout %n DEM dlaždici?</numerusform>
@@ -1080,12 +1085,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="2219"/>
+        <location filename="../src/GUI/gui.cpp" line="2261"/>
         <source>No local DEM tiles found.</source>
         <translation>Nebyly nalezeny žádné lokální DEM dlaždice.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/GUI/gui.cpp" line="2266"/>
+        <location filename="../src/GUI/gui.cpp" line="2308"/>
         <source>%n files</source>
         <translation>
             <numerusform>%n soubor</numerusform>
@@ -1094,7 +1099,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1068"/>
+        <location filename="../src/GUI/gui.cpp" line="1100"/>
         <source>Next file</source>
         <translation>Následující soubor</translation>
     </message>
@@ -1109,13 +1114,13 @@
         <translation>Exportovat do PDF...</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1566"/>
-        <location filename="../src/GUI/gui.cpp" line="1624"/>
+        <location filename="../src/GUI/gui.cpp" line="1608"/>
+        <location filename="../src/GUI/gui.cpp" line="1666"/>
         <source>Waypoints</source>
         <translation>Navigační body</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1069"/>
+        <location filename="../src/GUI/gui.cpp" line="1101"/>
         <source>Previous file</source>
         <translation>Předchozí soubor</translation>
     </message>
@@ -1125,65 +1130,65 @@
         <translation>Body tras</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1071"/>
+        <location filename="../src/GUI/gui.cpp" line="1103"/>
         <source>First file</source>
         <translation>První soubor</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1073"/>
+        <location filename="../src/GUI/gui.cpp" line="1105"/>
         <source>Last file</source>
         <translation>Poslední soubor</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1299"/>
+        <location filename="../src/GUI/gui.cpp" line="1341"/>
         <source>Error loading data file:</source>
         <translation>Datový soubor nelze načíst:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1302"/>
-        <location filename="../src/GUI/gui.cpp" line="1418"/>
+        <location filename="../src/GUI/gui.cpp" line="1344"/>
+        <location filename="../src/GUI/gui.cpp" line="1460"/>
         <source>Line: %1</source>
         <translation>Řádka: %1</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1415"/>
+        <location filename="../src/GUI/gui.cpp" line="1457"/>
         <source>Error loading POI file:</source>
         <translation>Soubor POI nelze načíst:</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1616"/>
+        <location filename="../src/GUI/gui.cpp" line="1658"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="1562"/>
-        <location filename="../src/GUI/gui.cpp" line="1620"/>
+        <location filename="../src/GUI/gui.cpp" line="1604"/>
+        <location filename="../src/GUI/gui.cpp" line="1662"/>
         <source>Tracks</source>
         <translation>Cesty</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="225"/>
-        <location filename="../src/GUI/gui.cpp" line="1031"/>
+        <location filename="../src/GUI/gui.cpp" line="1063"/>
         <source>About GPXSee</source>
         <translation>O aplikaci GPXSee</translation>
     </message>
     <message>
-        <location filename="../src/GUI/gui.cpp" line="959"/>
+        <location filename="../src/GUI/gui.cpp" line="990"/>
         <source>Navigation</source>
         <translation>Navigace</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="571"/>
-        <location filename="../src/GUI/gui.cpp" line="1580"/>
-        <location filename="../src/GUI/gui.cpp" line="1640"/>
+        <location filename="../src/GUI/gui.cpp" line="1622"/>
+        <location filename="../src/GUI/gui.cpp" line="1682"/>
         <source>Distance</source>
         <translation>Vzdálenost</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="578"/>
         <location filename="../src/GUI/gui.cpp" line="886"/>
-        <location filename="../src/GUI/gui.cpp" line="1582"/>
-        <location filename="../src/GUI/gui.cpp" line="1642"/>
+        <location filename="../src/GUI/gui.cpp" line="1624"/>
+        <location filename="../src/GUI/gui.cpp" line="1684"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
@@ -1243,6 +1248,29 @@
         <location filename="../src/GUI/gearratiographitem.cpp" line="39"/>
         <source>Most used</source>
         <translation>Nejpoužívanější</translation>
+    </message>
+</context>
+<context>
+    <name>Graph</name>
+    <message>
+        <location filename="../src/data/track.cpp" line="279"/>
+        <source>GPS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/data/track.cpp" line="309"/>
+        <source>DEM</source>
+        <translation type="unfinished">DEM</translation>
+    </message>
+    <message>
+        <location filename="../src/data/track.cpp" line="366"/>
+        <source>Calculation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/data/track.cpp" line="408"/>
+        <source>Record</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2560,16 +2588,21 @@
     </message>
     <message>
         <location filename="../src/GUI/speedgraphitem.cpp" line="33"/>
+        <source>Source</source>
+        <translation type="unfinished">Zdroj dat</translation>
+    </message>
+    <message>
+        <location filename="../src/GUI/speedgraphitem.cpp" line="34"/>
         <source>Maximum</source>
         <translation>Maximum</translation>
     </message>
     <message>
-        <location filename="../src/GUI/speedgraphitem.cpp" line="35"/>
+        <location filename="../src/GUI/speedgraphitem.cpp" line="36"/>
         <source>Average</source>
         <translation>Průměr</translation>
     </message>
     <message>
-        <location filename="../src/GUI/speedgraphitem.cpp" line="37"/>
+        <location filename="../src/GUI/speedgraphitem.cpp" line="38"/>
         <source>Pace</source>
         <translation>Tempo</translation>
     </message>
@@ -2694,7 +2727,7 @@
         <translation>Odkazy</translation>
     </message>
     <message>
-        <location filename="../src/GUI/trackitem.cpp" line="45"/>
+        <location filename="../src/GUI/trackitem.cpp" line="42"/>
         <source>File</source>
         <translation>Soubor</translation>
     </message>
@@ -2732,22 +2765,22 @@
         <translation>Poznámka</translation>
     </message>
     <message>
-        <location filename="../src/GUI/waypointitem.cpp" line="51"/>
+        <location filename="../src/GUI/waypointitem.cpp" line="50"/>
         <source>Symbol</source>
         <translation>Symbol</translation>
     </message>
     <message>
-        <location filename="../src/GUI/waypointitem.cpp" line="57"/>
+        <location filename="../src/GUI/waypointitem.cpp" line="56"/>
         <source>Address</source>
         <translation>Adresa</translation>
     </message>
     <message>
-        <location filename="../src/GUI/waypointitem.cpp" line="60"/>
+        <location filename="../src/GUI/waypointitem.cpp" line="59"/>
         <source>Phone</source>
         <translation>Telefon</translation>
     </message>
     <message>
-        <location filename="../src/GUI/waypointitem.cpp" line="71"/>
+        <location filename="../src/GUI/waypointitem.cpp" line="70"/>
         <source>Links</source>
         <translation>Odkazy</translation>
     </message>
