@@ -285,12 +285,11 @@ void RasterTile::processPoints(const QList<Data::Point> &points,
 			bool sector = attr.contains(SECTR1);
 
 			if (sector) {
-				std::pair<SectorLightsMap::iterator, SectorLightsMap::iterator>
-				  p = sectorLights.equal_range(point.pos());
-				while (p.first != p.second) {
-					range = qMax(p.first.value().range, range);
-					p.first.value().range = range;
-					++p.first;
+				SectorLightsMap::iterator it = sectorLights.find(point.pos());
+				while (it != sectorLights.end() && it.key() == point.pos()) {
+					range = qMax(it.value().range, range);
+					it.value().range = range;
+					++it;
 				}
 			}
 
