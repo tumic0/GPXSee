@@ -13,7 +13,6 @@ using namespace ENC;
 
 #define TEXT_EXTENT 160
 #define TSSLPT_SIZE 24
-#define RANGE_FACTOR 4
 #define MAJOR_RANGE 10
 
 static const float C1 = 0.866025f; /* sqrt(3)/2 */
@@ -219,20 +218,24 @@ void RasterTile::drawTextItems(QPainter *painter,
 	}
 }
 
-static QRectF lightRect(const QPointF &pos, double range)
+static QRectF lightRect(const QPointF &pos, double range, double resolution,
+  int zoom)
 {
-	double r = qMin(range * RANGE_FACTOR, (double)TEXT_EXTENT);
+	double size = zoom < 12 ? range * 4 : ((range * 1000) / resolution) / 20;
+
+	double r = qMin(size, (double)TEXT_EXTENT);
 	return QRect(pos.x() - r, pos.y() - r, 2 * r, 2 * r);
 }
 
 void RasterTile::drawSectorLights(QPainter *painter,
-  const SectorLightsMap &lights) const
+  const SectorLightsMap &lights, double resolution) const
 {
 	for (SectorLightsMap::const_iterator it = lights.cbegin();
 	  it != lights.cend(); ++it) {
 		const SectorLight &l = it.value();
 		QPointF pos(ll2xy(it.key()));
-		QRectF rect(lightRect(pos, (l.range == 0) ? 6 : l.range));
+		QRectF rect(lightRect(pos, (l.range == 0) ? 6 : l.range, resolution,
+		  _zoom));
 		double a1 = -(l.end + 90);
 		double a2 = -(l.start + 90);
 		if (a1 > a2)
@@ -279,9 +282,19 @@ void RasterTile::processPoints(const QList<Data::Point> &points,
 			const Data::Attributes &attr = point.attributes();
 			Style::Color color = (Style::Color)(attr.value(COLOUR).toUInt());
 			double range = attr.value(VALNMR).toDouble();
+			bool sector = attr.contains(SECTR1);
 
-			if (attr.contains(SECTR1)
-			  || (range >= MAJOR_RANGE && !(point.type() & 0xFFFF))) {
+			if (sector) {
+				std::pair<SectorLightsMap::iterator, SectorLightsMap::iterator>
+				  p = sectorLights.equal_range(point.pos());
+				while (p.first != p.second) {
+					range = qMax(p.first.value().range, range);
+					p.first.value().range = range;
+					++p.first;
+				}
+			}
+
+			if (sector || (range >= MAJOR_RANGE && !(point.type() & 0xFFFF))) {
 				sectorLights.insert(point.pos(), SectorLight(color,
 				  attr.value(LITVIS).toUInt(), range,
 				  attr.value(SECTR1).toDouble(), attr.value(SECTR2).toDouble()));
@@ -355,6 +368,10 @@ void RasterTile::processLines(const QList<Data::Line> &lines,
 
 void RasterTile::drawLevels(QPainter *painter, const QList<Level> &levels)
 {
+	double ds = xy2ll(_rect.topLeft()).distanceTo(xy2ll(_rect.bottomRight()));
+	double ps = QLineF(_rect.topLeft(), _rect.bottomRight()).length();
+	double res = ds / ps;
+
 	for (int i = levels.size() - 1; i >= 0; i--) {
 		QList<TextItem*> textItems, lightItems;
 		SectorLightsMap sectorLights;
@@ -368,7 +385,7 @@ void RasterTile::drawLevels(QPainter *painter, const QList<Level> &levels)
 		drawArrows(painter, l.points);
 
 		drawTextItems(painter, lightItems);
-		drawSectorLights(painter, sectorLights);
+		drawSectorLights(painter, sectorLights, res);
 		drawTextItems(painter, textItems);
 
 		qDeleteAll(textItems);
