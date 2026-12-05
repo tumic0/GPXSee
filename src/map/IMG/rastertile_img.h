@@ -103,8 +103,9 @@ private:
 
 	bool hasDEM() const;
 
-	static void drawSectorLights(QPainter *painter,
-	  const QList<const MapData::Point*> &lights);
+	void drawSectorLights(QPainter *painter,
+	  const QList<const MapData::Point*> &lights) const;
+	QRectF lightRect(const QPoint &pos, quint32 range) const;
 
 	const Projection *_proj;
 	Transform _transform;

@@ -18,7 +18,6 @@ using namespace IMG;
 
 #define TEXT_EXTENT 160
 #define ICON_PADDING 2
-#define RANGE_FACTOR 4
 #define MAJOR_RANGE  10
 
 #define AREA(rect) \
@@ -30,6 +29,10 @@ static const QColor shieldColor(Qt::white);
 static const QColor shieldBgColor1(0xdd, 0x3e, 0x3e);
 static const QColor shieldBgColor2(0x37, 0x99, 0x47);
 static const QColor shieldBgColor3(0x4a, 0x7f, 0xc1);
+
+static const unsigned char factors[] =
+  {4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+   4, 4, 4, 4, 4, 4, 4, 6, 8, 12, 16, 20, 20};
 
 static const QColor *shieldBgColor(Shield::Type type)
 {
@@ -239,14 +242,24 @@ void RasterTile::drawTextItems(QPainter *painter,
 	}
 }
 
-static QRect lightRect(const QPoint &pos, quint32 range)
+QRectF RasterTile::lightRect(const QPoint &pos, quint32 range) const
 {
-	quint32 r = qMin(range * RANGE_FACTOR, (quint32)TEXT_EXTENT);
-	return QRect(pos.x() - r, pos.y() - r, 2 * r, 2 * r);
+	double r = range * factors[_zoom];
+	QPointF p1(pos.x() - r, pos.y() - r);
+	QPointF p2(pos.x() + r, pos.y() + r);
+
+	double ds = xy2ll(p1).distanceTo(xy2ll(p2));
+	double ps = QLineF(p1, p2).length();
+	double res = ds / ps;
+	double rs = ((range * 1852) / res);
+
+	r = qMin(r, qMin(rs, (double)TEXT_EXTENT));
+
+	return QRectF(pos.x() - r, pos.y() - r, 2 * r, 2 * r);
 }
 
 void RasterTile::drawSectorLights(QPainter *painter,
-  const QList<const MapData::Point*> &lights)
+  const QList<const MapData::Point*> &lights) const
 {
 	for (int i = 0; i < lights.size(); i++) {
 		const MapData::Point *p = lights.at(i);
@@ -279,7 +292,7 @@ void RasterTile::drawSectorLights(QPainter *painter,
 						if (as == 0)
 							as = 360;
 
-						QRect rect(lightRect(pos, range));
+						QRectF rect(lightRect(pos, range));
 						painter->setPen(QPen(Qt::black, 6, Qt::SolidLine,
 						  Qt::FlatCap));
 						painter->drawArc(rect, a1 * 16, as * 16);
@@ -305,7 +318,7 @@ void RasterTile::drawSectorLights(QPainter *painter,
 				else
 					rangeMap.insert(s, l.range());
 
-				QRect rect(lightRect(pos, l.range()));
+				QRectF rect(lightRect(pos, l.range()));
 				painter->setPen(QPen(Qt::black, 6, Qt::SolidLine, Qt::FlatCap));
 				painter->drawArc(rect, 0, 360 * 16);
 				painter->setPen(QPen(Style::color(l.color()), 4, Qt::SolidLine,
