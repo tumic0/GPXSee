@@ -230,8 +230,7 @@ int ENCAtlas::zoomIn()
 		_zoom++;
 	else {
 		AtlasMap::const_iterator it = _data.constFind(_usage);
-		if (it != _data.constEnd()) {
-			++it;
+		if (++it != _data.constEnd()) {
 			_usage = it.key();
 			_zoom = zooms(it.key()).min();
 		}
