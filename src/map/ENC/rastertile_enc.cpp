@@ -19,6 +19,9 @@ static const float C1 = 0.866025f; /* sqrt(3)/2 */
 static const QColor tsslptPen = QColor(0xeb, 0x49, 0xeb);
 static const QColor tsslptBrush = QColor(0xeb, 0x49, 0xeb, 0x80);
 
+static const unsigned char factors[] =
+  {4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 8, 12, 16, 20, 20, 20, 20};
+
 static double angle(uint type, const QVariant &param)
 {
 	uint bt = type>>16;
@@ -218,24 +221,30 @@ void RasterTile::drawTextItems(QPainter *painter,
 	}
 }
 
-static QRectF lightRect(const QPointF &pos, double range, double resolution,
-  int zoom)
+QRectF RasterTile::lightRect(const QPointF &pos, double range) const
 {
-	double size = zoom < 12 ? range * 4 : ((range * 1000) / resolution) / 20;
+	double r = range * factors[_zoom];
+	QPointF p1(pos.x() - r, pos.y() - r);
+	QPointF p2(pos.x() + r, pos.y() + r);
 
-	double r = qMin(size, (double)TEXT_EXTENT);
-	return QRect(pos.x() - r, pos.y() - r, 2 * r, 2 * r);
+	double ds = xy2ll(p1).distanceTo(xy2ll(p2));
+	double ps = QLineF(p1, p2).length();
+	double res = ds / ps;
+	double rs = ((range * 1852) / res);
+
+	r = qMin(r, qMin(rs, (double)TEXT_EXTENT));
+
+	return QRectF(pos.x() - r, pos.y() - r, 2 * r, 2 * r);
 }
 
 void RasterTile::drawSectorLights(QPainter *painter,
-  const SectorLightsMap &lights, double resolution) const
+  const SectorLightsMap &lights) const
 {
 	for (SectorLightsMap::const_iterator it = lights.cbegin();
 	  it != lights.cend(); ++it) {
 		const SectorLight &l = it.value();
 		QPointF pos(ll2xy(it.key()));
-		QRectF rect(lightRect(pos, (l.range == 0) ? 6 : l.range, resolution,
-		  _zoom));
+		QRectF rect(lightRect(pos, (l.range == 0) ? 6 : l.range));
 		double a1 = -(l.end + 90);
 		double a2 = -(l.start + 90);
 		if (a1 > a2)
@@ -367,10 +376,6 @@ void RasterTile::processLines(const QList<Data::Line> &lines,
 
 void RasterTile::drawLevels(QPainter *painter, const QList<Level> &levels)
 {
-	double ds = xy2ll(_rect.topLeft()).distanceTo(xy2ll(_rect.bottomRight()));
-	double ps = QLineF(_rect.topLeft(), _rect.bottomRight()).length();
-	double res = ds / ps;
-
 	for (int i = levels.size() - 1; i >= 0; i--) {
 		QList<TextItem*> textItems, lightItems;
 		SectorLightsMap sectorLights;
@@ -384,7 +389,7 @@ void RasterTile::drawLevels(QPainter *painter, const QList<Level> &levels)
 		drawArrows(painter, l.points);
 
 		drawTextItems(painter, lightItems);
-		drawSectorLights(painter, sectorLights, res);
+		drawSectorLights(painter, sectorLights);
 		drawTextItems(painter, textItems);
 
 		qDeleteAll(textItems);

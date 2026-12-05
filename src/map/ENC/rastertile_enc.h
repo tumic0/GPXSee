@@ -78,12 +78,12 @@ private:
 	void drawPolygons(QPainter *painter, const QList<Data::Poly> &polygons) const;
 	void drawLines(QPainter *painter, const QList<Data::Line> &lines) const;
 	void drawTextItems(QPainter *painter, const QList<TextItem*> &textItems) const;
-	void drawSectorLights(QPainter *painter, const SectorLightsMap &lights,
-	  double resolution) const;
+	void drawSectorLights(QPainter *painter, const SectorLightsMap &lights) const;
 	bool showLabel(const QImage *img, int type) const;
 	void drawLevels(QPainter *painter, const QList<Level> &levels);
 	QList<Level> fetchLevels();
 	QPainterPath shape(const QList<Data::Poly> &polygons) const;
+	QRectF lightRect(const QPointF &pos, double range) const;
 
 	Projection _proj;
 	Transform _transform;
