@@ -348,9 +348,15 @@ QList<Data*> ENCAtlas::levels() const
 	QList<Data*> list;
 	AtlasMap::const_iterator it = _data.find(_usage);
 
-	do {
+	Q_ASSERT(it != _data.constEnd());
+
+	while (true) {
 		list.append(it.value());
-	} while (it-- != _data.cbegin());
+		if (it == _data.constBegin())
+			break;
+		else
+			--it;
+	}
 
 	return list;
 }
