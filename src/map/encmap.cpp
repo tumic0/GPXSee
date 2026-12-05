@@ -13,7 +13,7 @@
 using namespace ENC;
 
 #define EPSILON   1e-6
-#define TILE_SIZE 512
+#define TILE_SIZE 384
 
 constexpr quint32 SG2D = ISO8211::TAG("SG2D");
 constexpr quint32 SG3D = ISO8211::TAG("SG3D");
