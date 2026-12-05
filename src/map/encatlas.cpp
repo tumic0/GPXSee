@@ -229,8 +229,9 @@ int ENCAtlas::zoomIn()
 	if (_zoom + 1 <= zooms(_usage).max())
 		_zoom++;
 	else {
-		AtlasMap::iterator it = _data.find(_usage);
-		if (++it != _data.end()) {
+		AtlasMap::const_iterator it = _data.constFind(_usage);
+		if (it != _data.constEnd()) {
+			++it;
 			_usage = it.key();
 			_zoom = zooms(it.key()).min();
 		}
@@ -248,8 +249,8 @@ int ENCAtlas::zoomOut()
 	if (_zoom - 1 >= zooms(_usage).min())
 		_zoom--;
 	else {
-		AtlasMap::iterator it = _data.find(_usage);
-		if (it != _data.begin()) {
+		AtlasMap::const_iterator it = _data.constFind(_usage);
+		if (it != _data.constBegin()) {
 			--it;
 			_usage = it.key();
 			_zoom = zooms(it.key()).max();
