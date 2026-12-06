@@ -467,11 +467,7 @@ MapData::Point::Point(uint type, const Coordinates &c, const Attributes &attr,
 	} else if (_type == SUBTYPE(RESARE, 8)) {
 		if (_label.isEmpty())
 			_label = "Degaussing Range";
-	} else if (_type == SUBTYPE(I_TERMNL, 1) || _type == SUBTYPE(I_HRBFAC, 1)
-	  || _type == SUBTYPE(HRBFAC, 1)) {
-		if (_label.isEmpty())
-			_label = "RoRo";
-	} else if (_type == SUBTYPE(I_TERMNL, 2) || _type == SUBTYPE(I_HRBFAC, 2)
+	} else if (_type == SUBTYPE(I_TERMNL, 3) || _type == SUBTYPE(I_HRBFAC, 3)
 	  || _type == SUBTYPE(HRBFAC, 2)) {
 		if (_label.isEmpty())
 			_label = "Ferry Terminal";
@@ -479,14 +475,6 @@ MapData::Point::Point(uint type, const Coordinates &c, const Attributes &attr,
 	  || _type == SUBTYPE(HRBFAC, 6)) {
 		if (_label.isEmpty())
 			_label = "Tanker Terminal";
-	} else if (_type == SUBTYPE(I_TERMNL, 9) || _type == SUBTYPE(I_HRBFAC, 9)
-	  || _type == SUBTYPE(HRBFAC, 9)) {
-		if (_label.isEmpty())
-			_label = "Container Terminal";
-	} else if (_type == SUBTYPE(I_TERMNL, 10) || _type == SUBTYPE(I_HRBFAC, 10)
-	  || _type == SUBTYPE(HRBFAC, 10)) {
-		if (_label.isEmpty())
-			_label = "Bulk Terminal";
 	} else if (type == CTNARE || type == PRCARE)
 		_label = _attr.value(INFORM);
 }

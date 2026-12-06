@@ -500,12 +500,31 @@ void Style::pointStyle(qreal ratio)
 	  Small);
 	_points[SUBTYPE(UWTROC, 5)] = Point(QImage(":/marine/rock-dangerous.png"),
 	  Small);
+
+	_points[SUBTYPE(HRBFAC, 1)] = Point(QImage(":/marine/roro-terminal.png"),
+	  Small);
 	_points[SUBTYPE(HRBFAC, 4)] = Point(QImage(":/marine/fishing-harbor.png"));
 	_points[SUBTYPE(HRBFAC, 5)] = Point(QImage(":/marine/yacht-harbor.png"));
 	_points[SUBTYPE(HRBFAC, 9)] = Point(QImage(":/marine/shipyard.png"));
+	_points[SUBTYPE(HRBFAC, 10)] = Point(QImage(":/marine/container-terminal.png"),
+	  Small);
+	_points[SUBTYPE(HRBFAC, 11)] = Point(QImage(":/marine/bulk-terminal.png"),
+	  Small);
+	_points[SUBTYPE(I_HRBFAC, 1)] = Point(QImage(":/marine/roro-terminal.png"),
+	  Small);
 	_points[SUBTYPE(I_HRBFAC, 4)] = Point(QImage(":/marine/fishing-harbor.png"));
 	_points[SUBTYPE(I_HRBFAC, 5)] = Point(QImage(":/marine/yacht-harbor.png"));
 	_points[SUBTYPE(I_HRBFAC, 9)] = Point(QImage(":/marine/shipyard.png"));
+	_points[SUBTYPE(I_HRBFAC, 10)] = Point(QImage(":/marine/container-terminal.png"),
+	  Small);
+	_points[SUBTYPE(I_HRBFAC, 11)] = Point(QImage(":/marine/bulk-terminal.png"),
+	  Small);
+	_points[SUBTYPE(I_TERMNL, 1)] = Point(QImage(":/marine/roro-terminal.png"),
+	  Small);
+	_points[SUBTYPE(I_TERMNL, 10)] = Point(QImage(":/marine/container-terminal.png"),
+	  Small);
+	_points[SUBTYPE(I_TERMNL, 11)] = Point(QImage(":/marine/bulk-terminal.png"),
+	  Small);
 	_points[TYPE(ACHBRT)] = Point(QImage(":/marine/anchorage.png"));
 	_points[TYPE(ACHBRT)].setTextColor(QColor(0xeb, 0x49, 0xeb));
 	_points[TYPE(ACHBRT)].setHaloColor(QColor());
