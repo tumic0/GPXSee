@@ -352,5 +352,7 @@
 		<file alias="container-terminal.png">icons/map/marine/container-terminal.png</file>
 		<file alias="bulk-terminal.png">icons/map/marine/bulk-terminal.png</file>
 		<file alias="roro-terminal.png">icons/map/marine/roro-terminal.png</file>
+		<file alias="tanker-terminal.png">icons/map/marine/tanker-terminal.png</file>
+		<file alias="ferry-terminal.png">icons/map/marine/ferry-terminal.png</file>
 	</qresource>
 </RCC>
