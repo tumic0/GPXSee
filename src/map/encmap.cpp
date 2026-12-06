@@ -260,7 +260,7 @@ void ENCMap::setZoom(int zoom)
 
 Transform ENCMap::transform(int zoom) const
 {
-	int z = zoom + Util::log2i(TILE_SIZE);
+	int z = zoom + 9;
 
 	double scale = _projection.isGeographic()
 	  ? 360.0 / (1<<z) : (2.0 * M_PI * WGS84_RADIUS) / (1<<z);

@@ -12,7 +12,7 @@
 using namespace ENC;
 
 #define EPSILON   1e-6
-#define TILE_SIZE 512
+#define TILE_SIZE 384
 
 constexpr quint32 CATD = ISO8211::TAG("CATD");
 
@@ -269,7 +269,7 @@ void ENCAtlas::setZoom(int zoom)
 
 Transform ENCAtlas::transform(int zoom) const
 {
-	int z = zoom + Util::log2i(TILE_SIZE);
+	int z = zoom + 9;
 
 	double scale = _projection.isGeographic()
 	  ? 360.0 / (1<<z) : (2.0 * M_PI * WGS84_RADIUS) / (1<<z);
