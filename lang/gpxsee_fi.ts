@@ -1253,12 +1253,12 @@
     <message>
         <location filename="../src/data/track.cpp" line="279"/>
         <source>GPS</source>
-        <translation type="unfinished"></translation>
+        <translation>GPS</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="309"/>
         <source>DEM</source>
-        <translation type="unfinished">DEM</translation>
+        <translation>DEM</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="366"/>
