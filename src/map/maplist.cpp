@@ -79,7 +79,7 @@ Map *MapList::loadFile(const QString &path, const Projection &proj, bool *isDir)
 	QString suffix(fi.completeSuffix().toLower());
 	QList<QPair<const char*, QString> > errors;
 
-	ParserMap::const_iterator it = _parsers.find(suffix);
+	ParserMap::const_iterator it = _parsers.constFind(suffix);
 	if (it != _parsers.constEnd()) {
 		while (it != _parsers.constEnd() && it.key() == suffix) {
 			const Parser &p = it.value();
