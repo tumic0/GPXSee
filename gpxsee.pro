@@ -57,7 +57,8 @@ macx {
 win32 {
     contains(QMAKE_PLATFORM, mingw) {
         LIBS += -lz
-    } else {
+    }
+    contains(QMAKE_PLATFORM, msvc) {
         QMAKE_CXXFLAGS += /MP
     }
     RESOURCES += theme-color.qrc
