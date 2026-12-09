@@ -1253,7 +1253,7 @@
     <message>
         <location filename="../src/data/track.cpp" line="279"/>
         <source>GPS</source>
-        <translation type="unfinished"></translation>
+        <translation>GPS</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="309"/>
@@ -1263,12 +1263,12 @@
     <message>
         <location filename="../src/data/track.cpp" line="366"/>
         <source>Calculation</source>
-        <translation type="unfinished"></translation>
+        <translation>Calcul</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="408"/>
         <source>Record</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistrement</translation>
     </message>
 </context>
 <context>
