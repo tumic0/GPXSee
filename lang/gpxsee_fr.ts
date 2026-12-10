@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="fr">
+<TS version="2.1" language="fr_FR">
 <context>
     <name>AuthenticationWidget</name>
     <message>
@@ -337,7 +337,7 @@
     <message>
         <location filename="../src/GUI/elevationgraphitem.cpp" line="38"/>
         <source>Source</source>
-        <translation type="unfinished">Source</translation>
+        <translation>Source</translation>
     </message>
     <message>
         <location filename="../src/GUI/elevationgraphitem.cpp" line="39"/>
@@ -1258,7 +1258,7 @@
     <message>
         <location filename="../src/data/track.cpp" line="309"/>
         <source>DEM</source>
-        <translation type="unfinished">MNT</translation>
+        <translation>MNT</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="366"/>
@@ -2587,7 +2587,7 @@
     <message>
         <location filename="../src/GUI/speedgraphitem.cpp" line="33"/>
         <source>Source</source>
-        <translation type="unfinished">Source</translation>
+        <translation>Source</translation>
     </message>
     <message>
         <location filename="../src/GUI/speedgraphitem.cpp" line="34"/>
