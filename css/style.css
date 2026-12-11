@@ -305,6 +305,12 @@ h1.logo a span {
 	width:100px;
 	font-style:italic;
 }
+
+.warning {
+	color:#ffa500;
+	font-style:italic;
+}
+
 #outline {
 	margin:20px 0 0 20px;
 }

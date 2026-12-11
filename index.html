@@ -155,9 +155,10 @@
           'Beware of the Leopard'". See the
           <a href="doc.html#codesign">documentation</a> for details.</p>
 
-          <p><i>Warning: Never use the Flatpak version from flathub.org which is
-          crippled by design. Several fundamental features like file browsing
-          and many file formats are broken in the Flatpak package!</i></p>
+          <p class="warning" id="flatpak">Warning: Never use the Flatpak
+          version from flathub.org which is crippled by design. Several
+          fundamental features like file browsing and many file formats are
+          broken in the Flatpak package!</p>
 
           <h2 id="maps">GPXSee maps</h2>
 
@@ -213,6 +214,16 @@
         <div class="latest-news">
           <h2>Releases</h2>
           <div class="news-item">
+            <p class="date">Dec 10 2026</p>
+            <h3>Version 16.21</h3>
+            <ul>
+              <li>Fixed broken transformation matrix setup on some GeoTIFF images.</li>
+              <li>Improved rendering performance of Mapsforge and ENC maps.</li>
+              <li>Improved nautical charts rendering (ENC and IMG maps).</li>
+              <li>The source of the graph data is now provided when multiple sources are possible.</li>
+            </ul>
+          </div>
+          <div class="news-item">
             <p class="date">Nov 23 2026</p>
             <h3>Version 16.20</h3>
             <ul>
@@ -246,15 +257,6 @@
               <li>Fixed multiple graphs drawing issues.</li>
               <li>Only permissions/features that are really needed are now
                   declared in the Android manifest.</li>
-            </ul>
-          </div>
-          <div class="news-item">
-            <p class="date">Sep 26 2026</p>
-            <h3>Version 16.16</h3>
-            <ul>
-              <li>Added IMG maps deatil level configuration.</li>
-              <li>macOS settings UI/UX cleanup.</li>
-              <li>Windows versions are now built using MSVC 2026.</li>
             </ul>
           </div>
         </div>
