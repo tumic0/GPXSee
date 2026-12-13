@@ -6,7 +6,6 @@
 #include <QPainter>
 #include <QDir>
 #include <QtMath>
-#include "common/programpaths.h"
 #include "style_mapsforge.h"
 
 using namespace Mapsforge;
@@ -889,6 +888,11 @@ Style::Style(const QString &path, const MapData &data, qreal ratio, int layer)
 		std::stable_sort(_labels.begin(), _labels.end());
 		std::stable_sort(_pathLabels.begin(), _pathLabels.end());
 	}
+}
+
+Style::Style()
+{
+	qWarning("Empty Mapsforge style loaded");
 }
 
 const Style::HillShadingRender *Style::hillShading(int zoom) const

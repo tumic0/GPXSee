@@ -257,7 +257,7 @@ public:
 		QImage _img;
 	};
 
-	Style() {}
+	Style();
 	Style(const QString &path, const MapData &data, qreal ratio, int layer);
 
 	QList<const PathRender *> paths(int zoom) const;
