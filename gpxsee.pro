@@ -3,7 +3,7 @@ unix:!macx:!android {
 } else {
     TARGET = GPXSee
 }
-VERSION = 16.21
+VERSION = 16.22
 
 QT += core \
     gui \
