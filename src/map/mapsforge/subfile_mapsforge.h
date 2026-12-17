@@ -11,7 +11,7 @@ public:
 	SubFile(QFile &file, quint64 offset, quint64 size) : _file(file)
 	{
 		_data = file.map(offset, size);
-		_end = _data ? _data + size : 0;
+		_end = _data ? _data + size : _data;
 		_dp = _data;
 	}
 	~SubFile()
