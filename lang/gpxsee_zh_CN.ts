@@ -664,12 +664,12 @@
     <message>
         <location filename="../src/GUI/gui.cpp" line="533"/>
         <source>Download data DEM</source>
-        <translation>下载 DEM 数据</translation>
+        <translation>下载数据 DEM</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="541"/>
         <source>Download map DEM</source>
-        <translation>下载 DEM 地图</translation>
+        <translation>下载地图 DEM</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="546"/>
@@ -763,7 +763,7 @@
     <message>
         <location filename="../src/GUI/gui.cpp" line="656"/>
         <source>Decimal degrees (DD)</source>
-        <translation>小数度数 (DD)</translation>
+        <translation>十进制度 (DD)</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="662"/>
@@ -1152,7 +1152,7 @@
     <message>
         <location filename="../src/GUI/gui.cpp" line="2209"/>
         <source>Clear &quot;%1&quot; tile cache?</source>
-        <translation>清除&quot;%1 &quot;瓦片缓存？</translation>
+        <translation>清除&quot;%1&quot;瓦片缓存？</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="2229"/>
@@ -1200,7 +1200,7 @@
     <message>
         <location filename="../src/GUI/gearratiograph.cpp" line="28"/>
         <source>Top</source>
-        <translation>顶部</translation>
+        <translation>最大</translation>
     </message>
     <message>
         <location filename="../src/GUI/gearratiograph.cpp" line="30"/>
@@ -1518,7 +1518,7 @@
     <message>
         <location filename="../src/map/maplist.cpp" line="218"/>
         <source>World-file georeferenced images</source>
-        <translation>World-file georeferenced 图像</translation>
+        <translation>带世界文件（World-file）的地理参考图像</translation>
     </message>
     <message>
         <location filename="../src/map/maplist.cpp" line="220"/>
@@ -1592,7 +1592,7 @@
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="82"/>
         <source>Non-HiDPI maps are loaded as HiDPI maps. The map is sharp but map objects are small/hard to read.</source>
-        <translation>非HiDPI地图将作为HiDPI地图加载。地图显示将较清晰，但其中的对象可能极小以难以阅读。</translation>
+        <translation>非HiDPI地图将作为HiDPI地图加载。地图显示将较清晰，但其中的对象可能过小而导致难以阅读。</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="84"/>
@@ -1985,7 +1985,7 @@
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="691"/>
         <source>Altitude:</source>
-        <translation>海拔：</translation>
+        <translation>高度角：</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="692"/>
@@ -2197,7 +2197,7 @@
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="929"/>
         <source>Print &amp; Export</source>
-        <translation>打印 &amp; 导出</translation>
+        <translation>打印和导出</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="961"/>
