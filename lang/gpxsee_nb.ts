@@ -337,7 +337,7 @@
     <message>
         <location filename="../src/GUI/elevationgraphitem.cpp" line="38"/>
         <source>Source</source>
-        <translation type="unfinished">Kilde</translation>
+        <translation>Kilde</translation>
     </message>
     <message>
         <location filename="../src/GUI/elevationgraphitem.cpp" line="39"/>
@@ -619,7 +619,7 @@
     <message>
         <location filename="../src/GUI/gui.cpp" line="487"/>
         <source>Track waypoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Spor-veipunkter</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="492"/>
@@ -1253,22 +1253,22 @@
     <message>
         <location filename="../src/data/track.cpp" line="279"/>
         <source>GPS</source>
-        <translation type="unfinished"></translation>
+        <translation>GPS</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="309"/>
         <source>DEM</source>
-        <translation type="unfinished">DEM</translation>
+        <translation>DEM</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="366"/>
         <source>Calculation</source>
-        <translation type="unfinished"></translation>
+        <translation>Beregning</translation>
     </message>
     <message>
         <location filename="../src/data/track.cpp" line="408"/>
         <source>Record</source>
-        <translation type="unfinished"></translation>
+        <translation>Opptak</translation>
     </message>
 </context>
 <context>
@@ -1880,22 +1880,22 @@
         <location filename="../src/GUI/optionsdialog.cpp" line="152"/>
         <location filename="../src/GUI/optionsdialog.cpp" line="155"/>
         <source>IMG maps detail level</source>
-        <translation type="unfinished"></translation>
+        <translation>Detaljnivå for IMG -kart</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="145"/>
         <source>Paths:</source>
-        <translation type="unfinished"></translation>
+        <translation>Baner:</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="146"/>
         <source>Points:</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkter:</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="147"/>
         <source>Hillshading:</source>
-        <translation type="unfinished"></translation>
+        <translation>Relieffskygge:</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="163"/>
@@ -1905,12 +1905,12 @@
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="164"/>
         <source>HiDPI mode</source>
-        <translation type="unfinished"></translation>
+        <translation>HiDPI-modus</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="165"/>
         <source>Miscellaneous</source>
-        <translation type="unfinished"></translation>
+        <translation>Diverse</translation>
     </message>
     <message>
         <location filename="../src/GUI/optionsdialog.cpp" line="175"/>
@@ -2587,7 +2587,7 @@
     <message>
         <location filename="../src/GUI/speedgraphitem.cpp" line="33"/>
         <source>Source</source>
-        <translation type="unfinished">Kilde</translation>
+        <translation>Kilde</translation>
     </message>
     <message>
         <location filename="../src/GUI/speedgraphitem.cpp" line="34"/>
