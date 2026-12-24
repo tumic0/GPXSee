@@ -10,6 +10,44 @@ using namespace MVT;
 	((!(icon).isNull() && (prop).iconRotate != 0) \
 	  ? (icon).transformed(QTransform().rotate((prop).iconRotate)) : (icon))
 
+static QPointF pointAtPercent(const QPolygonF &polygon, qreal t)
+{
+	if (polygon.isEmpty())
+		return QPointF();
+	if (polygon.size() == 1)
+		return polygon.first();
+
+	qreal totalLength = 0.0;
+	QVector<qreal> segmentLengths;
+	segmentLengths.reserve(polygon.size() - 1);
+
+	for (int i = 0; i < polygon.size() - 1; i++) {
+		qreal len = QLineF(polygon.at(i), polygon.at(i + 1)).length();
+		segmentLengths.append(len);
+		totalLength += len;
+	}
+	if (qFuzzyIsNull(totalLength))
+		return polygon.first();
+
+	qreal targetDistance = t * totalLength;
+	qreal sum = 0.0;
+
+	for (int i = 0; i < segmentLengths.size(); ++i) {
+		qreal len = segmentLengths.at(i);
+
+		if (sum + len >= targetDistance) {
+			if (qFuzzyIsNull(len))
+				return polygon.at(i);
+			qreal segmentT = (targetDistance - sum) / len;
+			return QLineF(polygon.at(i), polygon.at(i + 1)).pointAt(segmentT);
+		}
+
+		sum += len;
+	}
+
+	return polygon.last();
+}
+
 void Text::addLayer(const Style::Layer &style, VectorTile::Layer *data)
 {
 	if (data)
@@ -43,10 +81,10 @@ void Text::addSymbols(CTX &ctx, const Layer &layer) const
 		ctx.clip = true;
 
 	for (int i = 0; i < layer.data->features().size(); i++)
-		addSymbol(ctx, prop, *layer.style, layer.data->features()[i]);
+		addSymbols(ctx, prop, *layer.style, layer.data->features()[i]);
 }
 
-void Text::addSymbol(CTX &ctx, const Properties &prop, const Style::Layer &layer,
+void Text::addSymbols(CTX &ctx, const Properties &prop, const Style::Layer &layer,
   VectorTile::Feature &feature) const
 {
 	if (!layer.match(_zoom, feature))
@@ -54,16 +92,40 @@ void Text::addSymbol(CTX &ctx, const Properties &prop, const Style::Layer &layer
 
 	QString label;
 	QImage icon;
-	const QPainterPath &path = feature.path(_sceneRect.width());
 	layer.symbol(_zoom, _style->sprites(_ratio), feature, label, icon);
+	if (label.isEmpty() && icon.isNull())
+		return;
 
-	TextItem *ti = symbol(prop, label, icon, path);
+	switch (feature.type()) {
+		case PBF::GeomType::POINT:
+			{const QVector<QPointF> &points = feature.points(_sceneRect.width());
+			for (int i = 0; i < points.size(); i++)
+				addSymbol(ctx, prop, label, icon, feature.type(), points.at(i));}
+			break;
+		case PBF::GeomType::LINESTRING:
+			{const QVector<QPolygonF> &line = feature.lines(_sceneRect.width());
+			for (int i = 0; i < line.size(); i++)
+				addSymbol(ctx, prop, label, icon, feature.type(), line.at(i));}
+			break;
+		case PBF::GeomType::POLYGON:
+			addSymbol(ctx, prop, label, icon, feature.type(),
+			  feature.polygon(_sceneRect.width()));
+			break;
+		case PBF::GeomType::UNKNOWN:
+			break;
+	}
+}
+
+template <typename T>
+void Text::addSymbol(CTX &ctx, const Properties &prop, const QString &label,
+  const QImage &icon, PBF::GeomType type, const T &t) const
+{
+	TextItem *ti = symbol(prop, label, icon, t);
 	if (!ti || !ti->isValid()) {
 		delete ti;
 		return;
 	}
-	// Note: empty path == point geometry (single move)
-	if ((!path.isEmpty() || ctx.clip)
+	if ((type != PBF::GeomType::POINT || ctx.clip)
 	  && !_sceneRect.contains(ti->boundingRect().toRect())) {
 		delete ti;
 		return;
@@ -79,45 +141,50 @@ void Text::addSymbol(CTX &ctx, const Properties &prop, const Style::Layer &layer
 TextItem *Text::symbol(const Properties &prop, const QString &label,
   const QImage &icon, const QPainterPath &path) const
 {
-	TextItem *ti;
+	if (path.isEmpty())
+		return 0;
 
-	if (prop.alignment == Style::Viewport) {
-		QMap<qreal, int> map;
-		for (int j = 0; j < path.elementCount(); j++) {
-			QLineF l(path.elementAt(j), _sceneRect.center());
-			map.insert(l.length(), j);
-		}
-		QMap<qreal, int>::const_iterator jt = map.constBegin();
-		ti = new PointItem(path.elementAt(jt.value()), label, prop.font,
-		  ICON(icon, prop), prop.color, prop.haloColor, prop.anchor,
-		  prop.maxWidth);
-		while (true) {
-			if (_sceneRect.contains(ti->boundingRect().toRect()))
-				break;
-			if (++jt == map.constEnd())
-				break;
-			static_cast<TextPointItem*>(ti)->setPos(QPointF(path.elementAt(
-			  jt.value())).toPoint());
-		}
-	} else {
-		switch (prop.placement) {
-			case Style::Line:
-				if (label.isEmpty() && icon.isNull())
-					return 0;
-				ti = new PathItem(path, label, _sceneRect, prop.font, prop.color,
-				  prop.haloColor, ICON(icon, prop), prop.maxAngle);
-				break;
-			case Style::LineCenter:
-				ti = new PointItem(path.pointAtPercent(0.5), label, prop.font,
-				  ICON(icon, prop), prop.color, prop.haloColor, prop.anchor,
-				  prop.maxWidth);
-				break;
-			default:
-				ti = new PointItem(path.elementAt(0), label, prop.font,
-				  ICON(icon, prop), prop.color, prop.haloColor, prop.anchor,
-				  prop.maxWidth);
-		}
+	switch (prop.placement) {
+		case Style::Line:
+			if (prop.alignment == Style::Viewport)
+				return new PointItem(path.pointAtPercent(0.5), label,
+				  prop.font, ICON(icon, prop), prop.color, prop.haloColor,
+				  prop.anchor, prop.maxWidth);
+			else
+				return new PathItem(path, label, _sceneRect, prop.font,
+				  prop.color, prop.haloColor, ICON(icon, prop), prop.maxAngle);
+		default:
+			return new PointItem(path.pointAtPercent(0.5), label, prop.font,
+			  ICON(icon, prop), prop.color, prop.haloColor, prop.anchor,
+			  prop.maxWidth);
 	}
+}
 
-	return ti;
+TextItem *Text::symbol(const Properties &prop, const QString &label,
+  const QImage &icon, const QPolygonF &path) const
+{
+	if (path.isEmpty())
+		return 0;
+
+	switch (prop.placement) {
+		case Style::Line:
+			if (prop.alignment == Style::Viewport)
+				return new PointItem(pointAtPercent(path, 0.5), label,
+				  prop.font, ICON(icon, prop), prop.color, prop.haloColor,
+				  prop.anchor, prop.maxWidth);
+			else
+				return new PathItem(path, label, _sceneRect, prop.font,
+				  prop.color, prop.haloColor, ICON(icon, prop), prop.maxAngle);
+		default:
+			return new PointItem(pointAtPercent(path, 0.5), label, prop.font,
+			  ICON(icon, prop), prop.color, prop.haloColor, prop.anchor,
+			  prop.maxWidth);
+	}
+}
+
+TextItem *Text::symbol(const Properties &prop, const QString &label,
+  const QImage &icon, const QPointF &point) const
+{
+	return new PointItem(point, label, prop.font, ICON(icon, prop), prop.color,
+	  prop.haloColor, prop.anchor, prop.maxWidth);
 }

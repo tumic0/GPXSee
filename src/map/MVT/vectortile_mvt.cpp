@@ -32,10 +32,90 @@ const QVariant *VectorTile::Feature::value(const QByteArray &key) const
 	return 0;
 }
 
-const QPainterPath &VectorTile::Feature::path(int tileSize)
+const QPainterPath &VectorTile::Feature::polygon(int tileSize)
 {
-	if (_path.elementCount())
-		return _path;
+	if (_polygon.elementCount())
+		return _polygon;
+
+	QPoint cursor;
+	qreal factor = tileSize / (qreal)_layer->data()->extent;
+
+	for (int i = 0; i < _data->geometry.size(); i++) {
+		quint32 g = _data->geometry.at(i);
+		unsigned cmdId = g & 0x7;
+		unsigned cmdCount = g >> 3;
+
+		if (cmdId == MOVE_TO) {
+			if (cmdCount != 1)
+				return _polygon;
+			QPoint offset = parameters(_data->geometry.at(i+1),
+			  _data->geometry.at(i+2));
+			i += 2;
+			cursor += offset;
+			_polygon.moveTo(QPointF(cursor.x() * factor, cursor.y() * factor));
+		} else if (cmdId == LINE_TO) {
+			for (unsigned j = 0; j < cmdCount; j++) {
+				QPoint offset = parameters(_data->geometry.at(i+1),
+				  _data->geometry.at(i+2));
+				i += 2;
+				cursor += offset;
+				_polygon.lineTo(QPointF(cursor.x() * factor,
+				  cursor.y() * factor));
+			}
+		} else if (cmdId == CLOSE_PATH) {
+			_polygon.closeSubpath();
+			_polygon.moveTo(cursor);
+		}
+	}
+
+	return _polygon;
+}
+
+const QVector<QPolygonF> &VectorTile::Feature::lines(int tileSize)
+{
+	if (_lines.size())
+		return _lines;
+
+	QPoint cursor;
+	qreal factor = tileSize / (qreal)_layer->data()->extent;
+
+	for (int i = 0; i < _data->geometry.size(); i++) {
+		quint32 g = _data->geometry.at(i);
+		unsigned cmdId = g & 0x7;
+		unsigned cmdCount = g >> 3;
+
+		if (cmdId == MOVE_TO) {
+			if (cmdCount != 1)
+				return _lines;
+			_lines.append(QPolygonF());
+
+			QPoint offset = parameters(_data->geometry.at(i+1),
+			  _data->geometry.at(i+2));
+			i += 2;
+			cursor += offset;
+			_lines.last().append(QPointF(cursor.x() * factor,
+			  cursor.y() * factor));
+		} else if (cmdId == LINE_TO) {
+			if (_lines.isEmpty())
+				return _lines;
+			QPolygonF &poly = _lines.last();
+			for (unsigned j = 0; j < cmdCount; j++) {
+				QPoint offset = parameters(_data->geometry.at(i+1),
+				  _data->geometry.at(i+2));
+				i += 2;
+				cursor += offset;
+				poly.append(QPointF(cursor.x() * factor, cursor.y() * factor));
+			}
+		}
+	}
+
+	return _lines;
+}
+
+const QVector<QPointF> &VectorTile::Feature::points(int tileSize)
+{
+	if (_points.size())
+		return _points;
 
 	QPoint cursor;
 	qreal factor = tileSize / (qreal)_layer->data()->extent;
@@ -51,23 +131,13 @@ const QPainterPath &VectorTile::Feature::path(int tileSize)
 				  _data->geometry.at(i+2));
 				i += 2;
 				cursor += offset;
-				_path.moveTo(QPointF(cursor.x() * factor, cursor.y() * factor));
+				_points.append(QPointF(cursor.x() * factor,
+				  cursor.y() * factor));
 			}
-		} else if (cmdId == LINE_TO) {
-			for (unsigned j = 0; j < cmdCount; j++) {
-				QPoint offset = parameters(_data->geometry.at(i+1),
-				  _data->geometry.at(i+2));
-				i += 2;
-				cursor += offset;
-				_path.lineTo(QPointF(cursor.x() * factor, cursor.y() * factor));
-			}
-		} else if (cmdId == CLOSE_PATH) {
-			_path.closeSubpath();
-			_path.moveTo(cursor);
 		}
 	}
 
-	return _path;
+	return _points;
 }
 
 VectorTile::Layer::Layer(const PBF::Layer *layer) : _data(layer)

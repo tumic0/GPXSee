@@ -25,7 +25,9 @@ public:
 
 		const QVariant *value(const QByteArray &key) const;
 		PBF::GeomType type() const {return _data->type;}
-		const QPainterPath &path(int tileSize);
+		const QPainterPath &polygon(int tileSize);
+		const QVector<QPolygonF> &lines(int tileSize);
+		const QVector<QPointF> &points(int tileSize);
 
 		bool operator<(const Feature &other) const
 		  {return _data->id < other._data->id;}
@@ -33,7 +35,10 @@ public:
 	private:
 		const PBF::Feature *_data;
 		const Layer *_layer;
-		QPainterPath _path;
+
+		QPainterPath _polygon;
+		QVector<QPolygonF> _lines;
+		QVector<QPointF> _points;
 	};
 
 	class Layer

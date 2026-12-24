@@ -83,6 +83,14 @@ private:
 		  ? new QColor(color) : 0, (haloColor.isValid() && !text.isEmpty())
 		  ? new QColor(haloColor) : 0, img.isNull() ? 0 : new QImage(img),
 		  true, maxAngle) {}
+		PathItem(const QPolygonF &line, const QString &text,
+		  const QRect &tileRect, const QFont &font, const QColor &color,
+		  const QColor &haloColor, const QImage &img, qreal maxAngle)
+		  : TextPathItem(line, text.isEmpty() ? 0 : new QString(text), tileRect,
+		  text.isEmpty() ? 0 : new QFont(font), (color.isValid() && !text.isEmpty())
+		  ? new QColor(color) : 0, (haloColor.isValid() && !text.isEmpty())
+		  ? new QColor(haloColor) : 0, img.isNull() ? 0 : new QImage(img),
+		  true, maxAngle) {}
 		~PathItem()
 		{
 			delete _text; delete _font; delete _img; delete _color;
@@ -91,10 +99,17 @@ private:
 	};
 
 	void addSymbols(CTX &ctx, const Layer &layer) const;
-	void addSymbol(CTX &ctx, const Properties &prop, const Style::Layer &layer,
+	void addSymbols(CTX &ctx, const Properties &prop, const Style::Layer &layer,
 	  VectorTile::Feature &feature) const;
+	template <typename T>
+	void addSymbol(CTX &ctx, const Properties &prop, const QString &label,
+	  const QImage &icon, PBF::GeomType type, const T &t) const;
 	TextItem *symbol(const Properties &prop, const QString &label,
 	  const QImage &icon, const QPainterPath &path) const;
+	TextItem *symbol(const Properties &prop, const QString &label,
+	  const QImage &icon, const QPolygonF &path) const;
+	TextItem *symbol(const Properties &prop, const QString &label,
+	  const QImage &icon, const QPointF &point) const;
 
 	int _zoom;
 	qreal _ratio;

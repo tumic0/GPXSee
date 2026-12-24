@@ -125,8 +125,14 @@ void RasterTile::drawBackground(QPainter &painter,
 void RasterTile::drawFeature(QPainter &painter, const Style::Layer &layer,
   VectorTile::Feature &feature)
 {
-	if (layer.match(_zoom, feature))
-		painter.drawPath(feature.path(_size));
+	if (layer.match(_zoom, feature)) {
+		if (feature.type() == PBF::GeomType::LINESTRING) {
+			const QVector<QPolygonF> &line = feature.lines(_size);
+			for (int i = 0; i < line.size(); i++)
+				painter.drawPolyline(line.at(i));
+		} else if (feature.type() == PBF::GeomType::POLYGON)
+			painter.drawPath(feature.polygon(_size));
+	}
 }
 
 void RasterTile::drawLayer(QPainter &painter, const Style::Layer &styleLayer,
