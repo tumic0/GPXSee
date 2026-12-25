@@ -39,7 +39,7 @@ private:
 
 	void renderMVT(QPainter &painter, const VectorTile &tile);
 	void drawBackground(QPainter &painter, const Style::Layer &styleLayer);
-	void drawFeature(QPainter &painter, const Style::Layer &layer,
+	void drawFeature(QPainter &painter, qreal radius,
 	  VectorTile::Feature &feature);
 	void drawLayer(QPainter &painter, const Style::Layer &styleLayer,
 	  VectorTile::Layer *pbfLayer);

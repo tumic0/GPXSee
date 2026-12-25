@@ -40,6 +40,7 @@ public:
 			Unknown,
 			Fill,
 			Line,
+			Circle,
 			Background,
 			Symbol,
 			Hillshade
@@ -54,7 +55,7 @@ public:
 
 		bool match(int zoom) const;
 		bool match(int zoom, const VectorTile::Feature &feature) const;
-		void setPathPainter(int zoom, const Sprites &sprites,
+		void setPainter(int zoom, const Sprites &sprites,
 		  QPainter &painter) const;
 		void setTextProperties(int zoom, qreal &maxWidth, qreal &maxAngle,
 		  qreal &iconRotate, TextPointItem::Anchor &anchor, QColor &color,
@@ -63,6 +64,7 @@ public:
 		void symbol(int zoom, const Sprites &sprites,
 		  const VectorTile::Feature &feature, QString &label,
 		  QImage &img) const;
+		qreal circleRadius(int zoom) const;
 
 	private:
 		class Filter {
@@ -145,7 +147,8 @@ public:
 
 		class Paint {
 		public:
-			Paint() : _fillOpacity(1.0), _lineOpacity(1.0), _lineWidth(1.0) {}
+			Paint() : _fillOpacity(1.0), _lineOpacity(1.0), _circleOpacity(1.0),
+			  _lineWidth(1.0), _circleStrokeWidth(0.0), _circleRadius(5.0) {}
 			Paint(const QJsonObject &json);
 
 			QPen pen(Layer::Type type, int zoom) const;
@@ -157,6 +160,8 @@ public:
 			  {return _textHaloColor.value(zoom);}
 			QColor iconColor(int zoom) const
 			  {return _iconColor.value(zoom);}
+			qreal circleRadius(int zoom) const
+			  {return _circleRadius.value(zoom);}
 
 		private:
 			FunctionC _textColor;
@@ -168,10 +173,15 @@ public:
 			FunctionC _iconColor;
 			FunctionF _fillOpacity;
 			FunctionF _lineOpacity;
+			FunctionF _circleOpacity;
 			FunctionF _lineWidth;
 			FunctionB _fillAntialias;
 			QVector<qreal> _lineDasharray;
 			FunctionS _fillPattern;
+			FunctionC _circleColor;
+			FunctionC _circleStrokeColor;
+			FunctionF _circleStrokeWidth;
+			FunctionF _circleRadius;
 		};
 
 		Type _type;

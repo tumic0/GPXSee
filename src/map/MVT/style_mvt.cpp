@@ -269,6 +269,13 @@ Style::Layer::Paint::Paint(const QJsonObject &json)
 			_lineDasharray.append(array.at(i).toDouble());
 	}
 
+	// circle
+	_circleColor = FunctionC(json["circle-color"]);
+	_circleStrokeColor = FunctionC(json["circle-stroke-color"]);
+	_circleStrokeWidth = FunctionF(json["circle-stroke-width"], 0.0);
+	_circleRadius = FunctionF(json["circle-radius"], 5.0);
+	_circleOpacity = FunctionF(json["circle-opacity"], 1.0);
+
 	// background
 	_backgroundColor = FunctionC(json["background-color"]);
 
@@ -301,6 +308,12 @@ QPen Style::Layer::Paint::pen(Type type, int zoom) const
 			if (color.isValid())
 				pen = QPen(color);
 			break;
+		case Circle:
+			width = _circleStrokeWidth.value(zoom);
+			color = _circleStrokeColor.value(zoom);
+			if (color.isValid() && width > 0)
+				pen = QPen(color, width);
+			break;
 		case Symbol:
 			color = _textColor.value(zoom);
 			if (color.isValid())
@@ -329,6 +342,11 @@ QBrush Style::Layer::Paint::brush(Type type, int zoom, const Sprites &sprites)
 			if (!pattern.isNull())
 				brush.setTextureImage(sprites.icon(pattern));
 			break;
+		case Circle:
+			color = _circleColor.value(zoom);
+			if (color.isValid())
+				brush = QBrush(color);
+			break;
 		case Background:
 			color = _backgroundColor.value(zoom);
 			if (color.isValid())
@@ -351,6 +369,8 @@ qreal Style::Layer::Paint::opacity(Type type, int zoom) const
 			return _fillOpacity.value(zoom);
 		case Line:
 			return _lineOpacity.value(zoom);
+		case Circle:
+			return _circleOpacity.value(zoom);
 		default:
 			return 1.0;
 	}
@@ -362,6 +382,7 @@ bool Style::Layer::Paint::antialias(Layer::Type type, int zoom) const
 		case Fill:
 			return _fillAntialias.value(zoom);
 		case Line:
+		case Circle:
 			return true;
 		default:
 			return false;
@@ -498,6 +519,8 @@ Style::Layer::Layer(const QJsonObject &json)
 		_type = Fill;
 	else if (type == "line")
 		_type = Line;
+	else if (type == "circle")
+		_type = Circle;
 	else if (type == "background")
 		_type = Background;
 	else if (type == "symbol")
@@ -540,7 +563,12 @@ bool Style::Layer::match(int zoom, const VectorTile::Feature &feature) const
 	return _filter.match(feature);
 }
 
-void Style::Layer::setPathPainter(int zoom, const Sprites &sprites,
+qreal Style::Layer::circleRadius(int zoom) const
+{
+	return _paint.circleRadius(zoom);
+}
+
+void Style::Layer::setPainter(int zoom, const Sprites &sprites,
   QPainter &painter) const
 {
 	QPen pen(_paint.pen(_type, zoom));

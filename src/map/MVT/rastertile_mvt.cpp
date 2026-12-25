@@ -89,7 +89,10 @@ void RasterTile::renderMVT(QPainter &painter, const VectorTile &tile)
 				break;
 			case Style::Layer::Line:
 			case Style::Layer::Fill:
-				drawLayer(painter, sl, tileLayer(tile, sl));
+			case Style::Layer::Circle:
+				{VectorTile::Layer *layer = tileLayer(tile, sl);
+				if (layer)
+					drawLayer(painter, sl, layer);}
 				break;
 			case Style::Layer::Symbol:
 				text.addLayer(sl, tileLayer(tile, sl));
@@ -118,30 +121,43 @@ void RasterTile::drawBackground(QPainter &painter,
 	QPainterPath path;
 	path.addRect(rect);
 
-	styleLayer.setPathPainter(_zoom, _style->sprites(_ratio), painter);
+	styleLayer.setPainter(_zoom, _style->sprites(_ratio), painter);
 	painter.drawPath(path);
 }
 
-void RasterTile::drawFeature(QPainter &painter, const Style::Layer &layer,
+void RasterTile::drawFeature(QPainter &painter, qreal radius,
   VectorTile::Feature &feature)
 {
-	if (layer.match(_zoom, feature)) {
-		if (feature.type() == PBF::GeomType::LINESTRING) {
-			const QVector<QPolygonF> &line = feature.lines(_size);
+	switch (feature.type()) {
+		case PBF::GeomType::LINESTRING:
+			{const QVector<QPolygonF> &line = feature.lines(_size);
 			for (int i = 0; i < line.size(); i++)
-				painter.drawPolyline(line.at(i));
-		} else if (feature.type() == PBF::GeomType::POLYGON)
+				painter.drawPolyline(line.at(i));}
+			break;
+		case PBF::GeomType::POLYGON:
 			painter.drawPath(feature.polygon(_size));
+			break;
+		case PBF::GeomType::POINT:
+			{const QVector<QPointF> &points = feature.points(_size);
+			for (int i = 0; i < points.size(); i++)
+				painter.drawEllipse(points.at(i), radius, radius);}
+			break;
+		default:
+			break;
 	}
 }
 
 void RasterTile::drawLayer(QPainter &painter, const Style::Layer &styleLayer,
   VectorTile::Layer *pbfLayer)
 {
-	if (pbfLayer) {
-		styleLayer.setPathPainter(_zoom, _style->sprites(_ratio), painter);
-		for (int i = 0; i < pbfLayer->features().size(); i++)
-			drawFeature(painter, styleLayer, pbfLayer->features()[i]);
+	qreal radius = (styleLayer.type() == Style::Layer::Type::Circle)
+	  ? styleLayer.circleRadius(_zoom) : NAN;
+	styleLayer.setPainter(_zoom, _style->sprites(_ratio), painter);
+
+	for (int i = 0; i < pbfLayer->features().size(); i++) {
+		VectorTile::Feature &feature = pbfLayer->features()[i];
+		if (styleLayer.match(_zoom, feature))
+			drawFeature(painter, radius, feature);
 	}
 }
 
