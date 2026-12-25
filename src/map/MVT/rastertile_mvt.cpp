@@ -138,7 +138,7 @@ void RasterTile::drawFeature(QPainter &painter, qreal radius,
 			painter.drawPath(feature.polygon(_size));
 			break;
 		case PBF::GeomType::POINT:
-			{if (radius != 0) {
+			{if (radius > 0) {
 				const QVector<QPointF> &points = feature.points(_size);
 				for (int i = 0; i < points.size(); i++)
 					painter.drawEllipse(points.at(i), radius, radius);
