@@ -138,9 +138,11 @@ void RasterTile::drawFeature(QPainter &painter, qreal radius,
 			painter.drawPath(feature.polygon(_size));
 			break;
 		case PBF::GeomType::POINT:
-			{const QVector<QPointF> &points = feature.points(_size);
-			for (int i = 0; i < points.size(); i++)
-				painter.drawEllipse(points.at(i), radius, radius);}
+			{if (radius != 0) {
+				const QVector<QPointF> &points = feature.points(_size);
+				for (int i = 0; i < points.size(); i++)
+					painter.drawEllipse(points.at(i), radius, radius);
+			}}
 			break;
 		default:
 			break;
@@ -151,7 +153,7 @@ void RasterTile::drawLayer(QPainter &painter, const Style::Layer &styleLayer,
   VectorTile::Layer *pbfLayer)
 {
 	qreal radius = (styleLayer.type() == Style::Layer::Type::Circle)
-	  ? styleLayer.circleRadius(_zoom) : NAN;
+	  ? styleLayer.circleRadius(_zoom) : 0;
 	styleLayer.setPainter(_zoom, _style->sprites(_ratio), painter);
 
 	for (int i = 0; i < pbfLayer->features().size(); i++) {
