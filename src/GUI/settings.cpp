@@ -131,7 +131,7 @@ SETTING(windowState,         "state",                  QByteArray()           );
 /* Settings */
 SETTING(timeType,            "timeType",               Total                  );
 SETTING(units,               "units",                  UNITS()                );
-SETTING(coordinatesFormat,   "coordinates",            DecimalDegrees         );
+SETTING(coordinatesFormat,   "coordinates",            DD                     );
 #ifndef Q_OS_ANDROID
 SETTING(showToolbars,        "toolbar",                true                   );
 #endif // Q_OS_ANDROID

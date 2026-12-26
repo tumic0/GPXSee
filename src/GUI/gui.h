@@ -126,9 +126,10 @@ private slots:
 	void setNauticalUnits() {setUnits(Nautical);}
 	void setDistanceGraph() {setGraphType(Distance);}
 	void setTimeGraph() {setGraphType(Time);}
-	void setDecimalDegrees() {setCoordinatesFormat(DecimalDegrees);}
-	void setDegreesMinutes() {setCoordinatesFormat(DegreesMinutes);}
+	void setDD() {setCoordinatesFormat(DD);}
+	void setDMM() {setCoordinatesFormat(DMM);}
 	void setDMS() {setCoordinatesFormat(DMS);}
+	void setNumeric() {setCoordinatesFormat(Numeric);}
 
 	void screenChanged(QScreen *screen);
 	void logicalDotsPerInchChanged(qreal dpi);
@@ -303,9 +304,10 @@ private:
 	QAction *_metricUnitsAction;
 	QAction *_imperialUnitsAction;
 	QAction *_nauticalUnitsAction;
-	QAction *_decimalDegreesAction;
-	QAction *_degreesMinutesAction;
+	QAction *_ddAction;
+	QAction *_dmmAction;
 	QAction *_dmsAction;
+	QAction *_numericAction;
 	QAction *_totalTimeAction;
 	QAction *_movingTimeAction;
 	QAction *_showTracksAction;

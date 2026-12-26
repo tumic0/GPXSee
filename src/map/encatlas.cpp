@@ -141,8 +141,7 @@ ENCAtlas::ENCAtlas(const QString &fileName, QObject *parent)
 		return;
 	}
 
-	_name = "ENC (" + Format::coordinates(_llBounds.center(), DecimalDegrees)
-	  + ")";
+	_name = "ENC (" + Format::coordinates(_llBounds.center(), DD) + ")";
 	_usage = _data.firstKey();
 	_zoom = zooms(_usage).min();
 	updateTransform();

@@ -653,24 +653,26 @@ void GUI::createActions()
 	  &GUI::setNauticalUnits);
 	ag = new QActionGroup(this);
 	ag->setExclusive(true);
-	_decimalDegreesAction = new QAction(tr("Decimal degrees (DD)"), this);
-	_decimalDegreesAction->setMenuRole(QAction::NoRole);
-	_decimalDegreesAction->setCheckable(true);
-	_decimalDegreesAction->setActionGroup(ag);
-	connect(_decimalDegreesAction, &QAction::triggered, this,
-	  &GUI::setDecimalDegrees);
-	_degreesMinutesAction = new QAction(tr("Degrees and decimal minutes (DMM)"),
-	  this);
-	_degreesMinutesAction->setMenuRole(QAction::NoRole);
-	_degreesMinutesAction->setCheckable(true);
-	_degreesMinutesAction->setActionGroup(ag);
-	connect(_degreesMinutesAction, &QAction::triggered, this,
-	  &GUI::setDegreesMinutes);
+	_ddAction = new QAction(tr("Decimal degrees (DD)"), this);
+	_ddAction->setMenuRole(QAction::NoRole);
+	_ddAction->setCheckable(true);
+	_ddAction->setActionGroup(ag);
+	connect(_ddAction, &QAction::triggered, this, &GUI::setDD);
+	_dmmAction = new QAction(tr("Degrees and decimal minutes (DMM)"), this);
+	_dmmAction->setMenuRole(QAction::NoRole);
+	_dmmAction->setCheckable(true);
+	_dmmAction->setActionGroup(ag);
+	connect(_dmmAction, &QAction::triggered, this, &GUI::setDMM);
 	_dmsAction = new QAction(tr("Degrees, minutes, seconds (DMS)"), this);
 	_dmsAction->setMenuRole(QAction::NoRole);
 	_dmsAction->setCheckable(true);
 	_dmsAction->setActionGroup(ag);
 	connect(_dmsAction, &QAction::triggered, this, &GUI::setDMS);
+	_numericAction = new QAction(tr("Numeric"), this);
+	_numericAction->setMenuRole(QAction::NoRole);
+	_numericAction->setCheckable(true);
+	_numericAction->setActionGroup(ag);
+	connect(_numericAction, &QAction::triggered, this, &GUI::setNumeric);
 #ifndef Q_OS_ANDROID
 	_fullscreenAction = new QAction(QIcon::fromTheme(FULLSCREEN_NAME,
 	  QIcon(FULLSCREEN_ICON)), tr("Fullscreen mode"), this);
@@ -894,9 +896,10 @@ void GUI::createMenus()
 	unitsMenu->addAction(_nauticalUnitsAction);
 	QMenu *coordinatesMenu = settingsMenu->addMenu(tr("Coordinates format"));
 	coordinatesMenu->menuAction()->setMenuRole(QAction::NoRole);
-	coordinatesMenu->addAction(_decimalDegreesAction);
-	coordinatesMenu->addAction(_degreesMinutesAction);
+	coordinatesMenu->addAction(_ddAction);
+	coordinatesMenu->addAction(_dmmAction);
 	coordinatesMenu->addAction(_dmsAction);
+	coordinatesMenu->addAction(_numericAction);
 	settingsMenu->addSeparator();
 #ifndef Q_OS_ANDROID
 	settingsMenu->addAction(_showToolbarsAction);
@@ -2831,8 +2834,9 @@ void GUI::writeSettings()
 	  ? Imperial : _nauticalUnitsAction->isChecked()
 	  ? Nautical : Metric);
 	WRITE(coordinatesFormat, _dmsAction->isChecked()
-	  ? DMS : _degreesMinutesAction->isChecked()
-	  ? DegreesMinutes : DecimalDegrees);
+	  ? DMS : _dmmAction->isChecked()
+	  ? DMM : _numericAction->isChecked()
+	  ? Numeric : DD);
 #ifndef Q_OS_ANDROID
 	WRITE(showToolbars, _showToolbarsAction->isChecked());
 #endif // Q_OS_ANDROID
@@ -3062,10 +3066,12 @@ void GUI::readSettings(QString &activeMap, QStringList &disabledPOIs,
 	CoordinatesFormat cf = (CoordinatesFormat)READ(coordinatesFormat).toInt();
 	if (cf == DMS)
 		_dmsAction->setChecked(true);
-	else if (cf == DegreesMinutes)
-		_degreesMinutesAction->setChecked(true);
+	else if (cf == DMM)
+		_dmmAction->setChecked(true);
+	else if (cf == Numeric)
+		_numericAction->setChecked(true);
 	else
-		_decimalDegreesAction->setChecked(true);
+		_ddAction->setChecked(true);
 	setCoordinatesFormat(cf);
 
 #ifndef Q_OS_ANDROID

@@ -7,7 +7,7 @@
 
 CoordinatesItem::CoordinatesItem(QGraphicsItem *parent) : QGraphicsItem(parent)
 {
-	_format = DecimalDegrees;
+	_format = DD;
 	_units = Metric;
 	_ele = NAN;
 	_color = Qt::black;

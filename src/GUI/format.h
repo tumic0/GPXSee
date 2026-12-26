@@ -7,9 +7,10 @@
 class Coordinates;
 
 enum CoordinatesFormat {
-	DecimalDegrees,
-	DegreesMinutes,
-	DMS
+	DD,
+	DMM,
+	DMS,
+	Numeric
 };
 
 namespace Format

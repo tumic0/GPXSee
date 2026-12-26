@@ -8,7 +8,7 @@
 
 #define OFFSET 7
 
-CoordinatesFormat MarkerInfoItem::_format = DecimalDegrees;
+CoordinatesFormat MarkerInfoItem::_format = DD;
 
 MarkerInfoItem::MarkerInfoItem(QGraphicsItem *parent) : QGraphicsItem(parent)
 {

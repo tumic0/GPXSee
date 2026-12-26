@@ -12,7 +12,7 @@
 	((int)((qreal)size * 1.41))
 
 Units WaypointItem::_units = Metric;
-CoordinatesFormat WaypointItem::_format = DecimalDegrees;
+CoordinatesFormat WaypointItem::_format = DD;
 QTimeZone WaypointItem::_timeZone = QTimeZone::utc();
 
 ToolTip WaypointItem::info(bool extended) const
