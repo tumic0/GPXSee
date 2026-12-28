@@ -98,14 +98,14 @@ QString Format::lon(const Coordinates &c, CoordinatesFormat type)
 	QChar xH = (c.lon() < 0) ? 'W' : 'E';
 
 	switch (type) {
-		case Numeric:
-			return QString::number(c.lon(), 'f', 5);
 		case DMM:
 			return deg2DMM(qAbs(c.lon())) + xH;
 		case DMS:
 			return deg2DMS(qAbs(c.lon())) + xH;
 		case DD:
 			return QString::number(qAbs(c.lon()), 'f', 5) + xH;
+		default:
+			return QString::number(c.lon(), 'f', 5);
 	}
 }
 
@@ -114,14 +114,14 @@ QString Format::lat(const Coordinates &c, CoordinatesFormat type)
 	QChar yH = (c.lat() < 0) ? 'S' : 'N';
 
 	switch (type) {
-		case Numeric:
-			return QString::number(c.lat(), 'f', 5);
 		case DMM:
 			return deg2DMM(qAbs(c.lat())) + yH;
 		case DMS:
 			return deg2DMS(qAbs(c.lat())) + yH;
 		case DD:
 			return QString::number(qAbs(c.lat()), 'f', 5) + yH;
+		default:
+			return QString::number(c.lat(), 'f', 5);
 	}
 }
 
