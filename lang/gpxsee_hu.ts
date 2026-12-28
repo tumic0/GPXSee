@@ -768,7 +768,7 @@
     <message>
         <location filename="../src/GUI/gui.cpp" line="671"/>
         <source>Numeric</source>
-        <translation type="unfinished"></translation>
+        <translation>Numerikus</translation>
     </message>
     <message>
         <location filename="../src/GUI/gui.cpp" line="678"/>
