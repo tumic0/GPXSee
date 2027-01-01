@@ -95,7 +95,9 @@ void RasterTile::renderMVT(QPainter &painter, const VectorTile &tile)
 					drawLayer(painter, sl, layer);}
 				break;
 			case Style::Layer::Symbol:
-				text.addLayer(sl, tileLayer(tile, sl));
+				{VectorTile::Layer *layer = tileLayer(tile, sl);
+				if (layer)
+					text.addLayer(sl, layer);}
 				break;
 			default:
 				break;

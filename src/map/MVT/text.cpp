@@ -50,8 +50,7 @@ static QPointF pointAtPercent(const QPolygonF &polygon, qreal t)
 
 void Text::addLayer(const Style::Layer &style, VectorTile::Layer *data)
 {
-	if (data)
-		_layers.append(Layer(&style, data));
+	_layers.append(Layer(&style, data));
 }
 
 void Text::render(QPainter *painter) const
